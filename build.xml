@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="Demo" default="run" basedir=".">
+
+    <property name="build.dir" value="build"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="." destdir="${build.dir}" includes="Main.java"/>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="Main" classpath="${build.dir}" fork="true"/>
+    </target>
+
+</project>
